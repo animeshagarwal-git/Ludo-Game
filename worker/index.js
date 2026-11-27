@@ -116,6 +116,113 @@ function getValidTokensForBankSequence(match, pid, cursor) {
 }
 
 /* =========================================================================
+ * MATCH TELEMETRY & POST-GAME ANALYTICS ENGINE
+ * ========================================================================= */
+function createInitialMatchStats(activePlayers) {
+  const players = {};
+  activePlayers.forEach((pid) => {
+    players[pid] = {
+      turnsTaken: 0,
+      currentTurnRolls: 0,
+      maxRollsInTurn: 0,
+      totalRolls: 0,
+      rollSum: 0,
+      diceCounts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+      movesMade: 0,
+      squaresMoved: 0,
+      baseExits: 0,
+      homeStretchEntries: 0,
+      tokensFinished: 0,
+      safeZoneLandings: 0,
+      capturesMade: 0,
+      enemyStepsDestroyed: 0,
+      timesCaptured: 0,
+      stepsLostToCapture: 0,
+      bonusRollsEarned: 0,
+      forfeitTurns: 0,
+      forfeitedRolls: 0,
+      threeSixBusts: 0
+    };
+  });
+  return {
+    startedAt: Date.now(),
+    endedAt: null,
+    activeTurnCounted: false,
+    totalTurns: 0,
+    totalRolls: 0,
+    totalMoves: 0,
+    totalCaptures: 0,
+    players
+  };
+}
+
+function recordStatRoll(stats, pid, value) {
+  if (!stats || !stats.players || !stats.players[pid]) return;
+  const ps = stats.players[pid];
+  if (!stats.activeTurnCounted) {
+    stats.activeTurnCounted = true;
+    stats.totalTurns += 1;
+    ps.turnsTaken += 1;
+    ps.currentTurnRolls = 0;
+  }
+  ps.currentTurnRolls += 1;
+  if (ps.currentTurnRolls > ps.maxRollsInTurn) {
+    ps.maxRollsInTurn = ps.currentTurnRolls;
+  }
+  ps.totalRolls += 1;
+  ps.rollSum += value;
+  ps.diceCounts[value] = (ps.diceCounts[value] || 0) + 1;
+  stats.totalRolls += 1;
+}
+
+function recordStatBust(stats, pid) {
+  if (!stats || !stats.players || !stats.players[pid]) return;
+  const ps = stats.players[pid];
+  ps.threeSixBusts += 1;
+  ps.forfeitedRolls += 3;
+}
+
+function recordStatForfeit(stats, pid, unplayedRollCount) {
+  if (!stats || !stats.players || !stats.players[pid]) return;
+  const ps = stats.players[pid];
+  ps.forfeitTurns += 1;
+  ps.forfeitedRolls += Math.max(1, unplayedRollCount || 1);
+}
+
+function recordStatMove(stats, pid, fromPos, toPos, isSafeLanding, isGoalBonus, victims) {
+  if (!stats || !stats.players || !stats.players[pid]) return;
+  const ps = stats.players[pid];
+  ps.movesMade += 1;
+  stats.totalMoves += 1;
+  ps.squaresMoved += Math.max(0, toPos - fromPos);
+  if (fromPos === 0 && toPos === 1) ps.baseExits += 1;
+  if (fromPos <= 51 && toPos >= 52 && toPos <= 56) ps.homeStretchEntries += 1;
+  if (toPos === 57) ps.tokensFinished += 1;
+  if (isSafeLanding) ps.safeZoneLandings += 1;
+  if (isGoalBonus) ps.bonusRollsEarned += 1;
+
+  if (victims && victims.length > 0) {
+    ps.capturesMade += victims.length;
+    ps.bonusRollsEarned += 1;
+    stats.totalCaptures += victims.length;
+    victims.forEach((v) => {
+      const dist = v.fromPos || 0;
+      ps.enemyStepsDestroyed += dist;
+      const vs = stats.players[v.player];
+      if (vs) {
+        vs.timesCaptured += 1;
+        vs.stepsLostToCapture += dist;
+      }
+    });
+  }
+}
+
+function recordStatTurnAdvance(stats) {
+  if (!stats) return;
+  stats.activeTurnCounted = false;
+}
+
+/* =========================================================================
  * 3-TIER SERVER AI ENGINE (EASY / MEDIUM / HARD)
  * ========================================================================= */
 function enumerateLegalPlans(positions, rolls, rollIdx = 0, prefix = [], out = []) {
@@ -490,7 +597,8 @@ export class LudoRoom extends DurableObject {
             bankCursor: room.match.bankCursor,
             validTokenUids: room.match.validTokenUids,
             lastDieValues: room.match.lastDieValues,
-            tokens: room.match.tokens
+            tokens: room.match.tokens,
+            stats: room.match.stats || null
           }
         : null
     };
@@ -945,7 +1053,8 @@ export class LudoRoom extends DurableObject {
       bankCursor: 0,
       validTokenUids: [],
       lastDieValues: { red: 6, green: 6, yellow: 6, blue: 6 },
-      tokens
+      tokens,
+      stats: createInitialMatchStats(activePlayers)
     };
 
     room.seq += 1;
@@ -972,6 +1081,9 @@ export class LudoRoom extends DurableObject {
 
   advanceTurnOnServer(room) {
     const match = room.match;
+    if (!match.stats) match.stats = createInitialMatchStats(match.activePlayers);
+    recordStatTurnAdvance(match.stats);
+
     const unfinished = match.activePlayers.filter((p) => !this.isPlayerFinished(match, p));
     if (unfinished.length <= 1) {
       if (unfinished.length === 1 && !match.finishedRankings.includes(unfinished[0])) {
@@ -981,6 +1093,7 @@ export class LudoRoom extends DurableObject {
       match.phase = 'GAME_OVER';
       match.canContinuePodium = false;
       match.validTokenUids = [];
+      match.stats.endedAt = Date.now();
       return;
     }
 
@@ -1017,6 +1130,7 @@ export class LudoRoom extends DurableObject {
     const capturedVictims = [];
     let homeGoalBonus = false;
     let finishedPlayer = false;
+    let isSafeLanding = false;
 
     if (toPos === 57) {
       if (this.isPlayerFinished(match, pid)) {
@@ -1037,6 +1151,7 @@ export class LudoRoom extends DurableObject {
           room.status = 'GAME_OVER';
           match.phase = 'GAME_OVER';
           match.canContinuePodium = false;
+          if (match.stats) match.stats.endedAt = Date.now();
         }
       } else {
         match.bonusRolls += 1;
@@ -1044,7 +1159,9 @@ export class LudoRoom extends DurableObject {
       }
     } else if (toPos >= 1 && toPos <= 51) {
       const landedOuterIdx = outerIndexForPos(pid, toPos);
-      if (!SAFE_INDICES.has(landedOuterIdx)) {
+      if (SAFE_INDICES.has(landedOuterIdx)) {
+        isSafeLanding = true;
+      } else {
         match.activePlayers.forEach((otherPid) => {
           if (otherPid === pid) return;
           for (let i = 0; i < 4; i++) {
@@ -1062,6 +1179,9 @@ export class LudoRoom extends DurableObject {
         }
       }
     }
+
+    if (!match.stats) match.stats = createInitialMatchStats(match.activePlayers);
+    recordStatMove(match.stats, pid, fromPos, toPos, isSafeLanding, homeGoalBonus, capturedVictims);
 
     return {
       type: 'MOVE',
@@ -1106,10 +1226,13 @@ export class LudoRoom extends DurableObject {
       const validTokens = getValidTokensForBankSequence(match, pid, match.bankCursor);
 
       if (validTokens.length === 0) {
+        const unplayedCount = match.bank.length - match.bankCursor;
         for (let i = match.bankCursor; i < match.bank.length; i++) {
           match.bank[i].status = 'forfeit';
         }
         match.bonusRolls = 0;
+        if (!match.stats) match.stats = createInitialMatchStats(match.activePlayers);
+        recordStatForfeit(match.stats, pid, unplayedCount);
         actions.push({
           type: 'FORFEIT',
           pid,
@@ -1148,7 +1271,9 @@ export class LudoRoom extends DurableObject {
 
   async handleHumanRoll(room, pid) {
     const match = room.match;
+    if (!match.stats) match.stats = createInitialMatchStats(match.activePlayers);
     const rolled = secureDieRoll();
+    recordStatRoll(match.stats, pid, rolled);
     match.lastDieValues[pid] = rolled;
     const rollEntry = { id: match.rollSeqId++, value: rolled, status: 'queued' };
     match.bank.push(rollEntry);
@@ -1160,6 +1285,7 @@ export class LudoRoom extends DurableObject {
       if (match.consecutiveSixes >= 3) {
         match.bank.forEach((b) => { b.status = 'bust'; });
         match.bonusRolls = 0;
+        recordStatBust(match.stats, pid);
         actions.push({
           type: 'ROLL',
           pid,
@@ -1275,8 +1401,10 @@ export class LudoRoom extends DurableObject {
     const actions = [];
 
     // Roll full AI bank (up to 3 rolls on consecutive 6s)
+    if (!match.stats) match.stats = createInitialMatchStats(match.activePlayers);
     while (true) {
       const rolled = secureDieRoll();
+      recordStatRoll(match.stats, pid, rolled);
       match.lastDieValues[pid] = rolled;
       const rollEntry = { id: match.rollSeqId++, value: rolled, status: 'queued' };
       match.bank.push(rollEntry);
@@ -1286,6 +1414,7 @@ export class LudoRoom extends DurableObject {
         if (match.consecutiveSixes >= 3) {
           match.bank.forEach((b) => { b.status = 'bust'; });
           match.bonusRolls = 0;
+          recordStatBust(match.stats, pid);
           actions.push({
             type: 'ROLL',
             pid,

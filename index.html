@@ -1686,6 +1686,312 @@
       transform: none;
     }
 
+    /* =====================================================================
+     * POST-MATCH ANALYTICS & STATISTICS DASHBOARD (v3.1)
+     * ===================================================================== */
+    #victory-modal {
+      width: min(95vw, 720px);
+    }
+
+    .victory-stats-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 4px;
+      text-align: left;
+    }
+
+    .stats-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stats-kpi-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 13px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .stats-kpi-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats-kpi-lbl {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .stats-awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .stats-award-pill {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-left: 3.5px solid var(--award-color, #60a5fa);
+      border-radius: 12px;
+      padding: 7px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stats-award-title {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .stats-award-holder {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stats-award-detail {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stats-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stats-players-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .player-stat-card {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 4px solid var(--p-color, #ef4444);
+      border-radius: 15px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .player-stat-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .stat-rank-badge {
+      font-size: 0.63rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(51, 65, 85, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stat-rank-badge.rank-1 {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(217, 119, 6, 0.25));
+      border-color: rgba(251, 191, 36, 0.7);
+      color: #fef08a;
+    }
+
+    .player-stat-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .player-stat-summary-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-mini-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-mini-pill.luck-hot {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+    }
+
+    .stat-mini-pill.luck-cold {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #fecdd3;
+    }
+
+    .player-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .metric-cell {
+      background: rgba(7, 10, 18, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 6px 9px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .metric-lbl {
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .metric-val {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #f8fafc;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-sub {
+      font-size: 0.63rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 1-6 Dice Frequency Distribution Histogram */
+    .dice-dist-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .dice-bar-col {
+      background: rgba(7, 10, 18, 0.66);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dice-bar-col.face-6 {
+      border-color: rgba(251, 191, 36, 0.42);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .dice-bar-count {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dice-bar-pct {
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dice-bar-track {
+      width: 100%;
+      max-width: 24px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      align-items: flex-end;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .dice-bar-fill {
+      width: 100%;
+      border-radius: 4px;
+      background: var(--p-color, #3b82f6);
+      transition: height 0.25s ease;
+    }
+
+    .dice-bar-col.face-6 .dice-bar-fill {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+    }
+
+    .dice-face-chip {
+      font-size: 0.66rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .dice-bar-col.face-6 .dice-face-chip {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fef08a;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -2358,6 +2664,12 @@
         padding: 12px 18px;
         font-size: 0.84rem;
       }
+      .stats-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .player-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -2760,7 +3072,7 @@
     </div>
   </dialog>
 
-  <!-- VICTORY MODAL -->
+  <!-- VICTORY & POST-MATCH ANALYTICS MODAL -->
   <dialog id="victory-modal" aria-labelledby="victory-title">
     <div class="modal-card">
       <div class="brand-emblem" aria-hidden="true">
@@ -2768,6 +3080,22 @@
       </div>
       <h2 class="modal-title" id="victory-title">RED WINS!</h2>
       <p class="modal-subtitle" id="victory-subtitle">All 4 tokens brought safely to the center goal.</p>
+
+      <div class="victory-stats-shell" id="victory-stats-panel">
+        <div class="stats-kpi-strip" id="stats-kpi-strip"></div>
+        <div class="stats-awards-grid" id="stats-awards-grid"></div>
+
+        <div class="stats-toolbar-row">
+          <div class="mode-switch-bar" role="tablist" aria-label="Post-Match Statistics View" style="margin-bottom:0;">
+            <button type="button" class="mode-switch-btn selected" id="stats-tab-overview">Combat &amp; Turn Stats</button>
+            <button type="button" class="mode-switch-btn" id="stats-tab-dice">Dice Distribution (1–6)</button>
+          </div>
+        </div>
+
+        <div class="stats-players-list" id="stats-pane-overview"></div>
+        <div class="stats-players-list hidden" id="stats-pane-dice"></div>
+      </div>
+
       <div class="modal-footer-row">
         <button type="button" class="secondary-btn hidden" id="btn-continue-podium">Continue for Podium</button>
         <button type="button" class="primary-btn" id="btn-play-again">New Match</button>
@@ -3189,11 +3517,120 @@
         bank: [],       // Array of { id, value, status: 'queued' | 'active' | 'used' | 'bust' | 'forfeit' }
         bankCursor: 0,  // Strict FIFO pointer
         validTokenUids: new Set(),
-        tokens: {}      // uid -> { uid, player, index, pos (0..57), el, isMoving }
+        tokens: {},     // uid -> { uid, player, index, pos (0..57), el, isMoving }
+        stats: null,
+        statsTab: 'overview' // 'overview' | 'dice'
       };
 
       let rollSeqId = 1;
       let toastTimer = null;
+
+      /* =====================================================================
+       * 4A. MATCH TELEMETRY & POST-GAME ANALYTICS ENGINE
+       * ===================================================================== */
+      function createInitialMatchStats(activePlayers) {
+        const players = {};
+        activePlayers.forEach((pid) => {
+          players[pid] = {
+            turnsTaken: 0,
+            currentTurnRolls: 0,
+            maxRollsInTurn: 0,
+            totalRolls: 0,
+            rollSum: 0,
+            diceCounts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+            movesMade: 0,
+            squaresMoved: 0,
+            baseExits: 0,
+            homeStretchEntries: 0,
+            tokensFinished: 0,
+            safeZoneLandings: 0,
+            capturesMade: 0,
+            enemyStepsDestroyed: 0,
+            timesCaptured: 0,
+            stepsLostToCapture: 0,
+            bonusRollsEarned: 0,
+            forfeitTurns: 0,
+            forfeitedRolls: 0,
+            threeSixBusts: 0
+          };
+        });
+        return {
+          startedAt: Date.now(),
+          endedAt: null,
+          activeTurnCounted: false,
+          totalTurns: 0,
+          totalRolls: 0,
+          totalMoves: 0,
+          totalCaptures: 0,
+          players
+        };
+      }
+
+      function recordStatRoll(stats, pid, value) {
+        if (!stats || !stats.players || !stats.players[pid]) return;
+        const ps = stats.players[pid];
+        if (!stats.activeTurnCounted) {
+          stats.activeTurnCounted = true;
+          stats.totalTurns += 1;
+          ps.turnsTaken += 1;
+          ps.currentTurnRolls = 0;
+        }
+        ps.currentTurnRolls += 1;
+        if (ps.currentTurnRolls > ps.maxRollsInTurn) {
+          ps.maxRollsInTurn = ps.currentTurnRolls;
+        }
+        ps.totalRolls += 1;
+        ps.rollSum += value;
+        ps.diceCounts[value] = (ps.diceCounts[value] || 0) + 1;
+        stats.totalRolls += 1;
+      }
+
+      function recordStatBust(stats, pid) {
+        if (!stats || !stats.players || !stats.players[pid]) return;
+        const ps = stats.players[pid];
+        ps.threeSixBusts += 1;
+        ps.forfeitedRolls += 3;
+      }
+
+      function recordStatForfeit(stats, pid, unplayedRollCount) {
+        if (!stats || !stats.players || !stats.players[pid]) return;
+        const ps = stats.players[pid];
+        ps.forfeitTurns += 1;
+        ps.forfeitedRolls += Math.max(1, unplayedRollCount || 1);
+      }
+
+      function recordStatMove(stats, pid, fromPos, toPos, isSafeLanding, isGoalBonus, victims) {
+        if (!stats || !stats.players || !stats.players[pid]) return;
+        const ps = stats.players[pid];
+        ps.movesMade += 1;
+        stats.totalMoves += 1;
+        ps.squaresMoved += Math.max(0, toPos - fromPos);
+        if (fromPos === 0 && toPos === 1) ps.baseExits += 1;
+        if (fromPos <= 51 && toPos >= 52 && toPos <= 56) ps.homeStretchEntries += 1;
+        if (toPos === 57) ps.tokensFinished += 1;
+        if (isSafeLanding) ps.safeZoneLandings += 1;
+        if (isGoalBonus) ps.bonusRollsEarned += 1;
+
+        if (victims && victims.length > 0) {
+          ps.capturesMade += victims.length;
+          ps.bonusRollsEarned += 1;
+          stats.totalCaptures += victims.length;
+          victims.forEach((v) => {
+            const dist = v.fromPos || 0;
+            ps.enemyStepsDestroyed += dist;
+            const vs = stats.players[v.player];
+            if (vs) {
+              vs.timesCaptured += 1;
+              vs.stepsLostToCapture += dist;
+            }
+          });
+        }
+      }
+
+      function recordStatTurnAdvance(stats) {
+        if (!stats) return;
+        stats.activeTurnCounted = false;
+      }
 
       function getOrCreateClientId() {
         try {
@@ -4213,6 +4650,7 @@
         state.bank = [];
         state.bankCursor = 0;
         state.validTokenUids.clear();
+        state.stats = createInitialMatchStats(state.activePlayers);
 
         // Build fresh DOM pawn elements for active players
         const layer = document.getElementById('tokens-layer');
@@ -4299,6 +4737,7 @@
         }
 
         const rolled = secureDieRoll();
+        recordStatRoll(state.stats, pid, rolled);
         dieFace.dataset.val = String(rolled);
         diceBtn.classList.remove('rolling');
 
@@ -4312,6 +4751,7 @@
           if (state.consecutiveSixes >= 3) {
             state.bank.forEach((b) => { b.status = 'bust'; });
             state.bonusRolls = 0;
+            recordStatBust(state.stats, pid);
             Sfx.bust();
             renderHUDs();
             showToast('3× Six Bust! Turn Lost', 'danger', 1200);
@@ -4384,10 +4824,12 @@
         // If no legal move sequence exists that utilizes the ENTIRE banked roll,
         // the entire banked roll is forfeited immediately without moving any token.
         if (validTokens.length === 0) {
+          const unplayedCount = state.bank.length - state.bankCursor;
           for (let i = state.bankCursor; i < state.bank.length; i++) {
             state.bank[i].status = 'forfeit';
           }
           state.bonusRolls = 0;
+          recordStatForfeit(state.stats, pid, unplayedCount);
           Sfx.forfeit();
           renderHUDs();
           const isMultiRollForfeit = state.bank.length > 1;
@@ -4497,6 +4939,7 @@
 
         const pid = token.player;
         const rollVal = rollObj.value;
+        const fromPos = token.pos;
         token.isMoving = true;
 
         if (token.pos === 0) {
@@ -4519,6 +4962,7 @@
           }
         }
 
+        const toPos = token.pos;
         token.isMoving = false;
         rollObj.status = 'used';
         state.bankCursor += 1;
@@ -4529,9 +4973,16 @@
           spawnBoardBurst(gr, gc, PLAYER_DEFS[pid].hex);
           renderTokens();
 
-          if (isPlayerFinished(pid)) {
+          const finishedNow = isPlayerFinished(pid);
+          recordStatMove(state.stats, pid, fromPos, toPos, false, !finishedNow, []);
+
+          if (finishedNow) {
             if (!state.finishedRankings.includes(pid)) {
               state.finishedRankings.push(pid);
+            }
+            const remainingUnfinished = state.activePlayers.filter((p) => !isPlayerFinished(p));
+            if (remainingUnfinished.length <= 1 && state.stats) {
+              state.stats.endedAt = Date.now();
             }
             Sfx.win();
             renderHUDs();
@@ -4550,32 +5001,41 @@
         } else if (token.pos >= 1 && token.pos <= 51) {
           // 2. Check Capturing on Outer Track (Unprotected Squares Only)
           const landedOuterIdx = outerIndexForPos(pid, token.pos);
-          if (!SAFE_INDICES.has(landedOuterIdx)) {
-            const victims = [];
+          const isSafeLanding = SAFE_INDICES.has(landedOuterIdx);
+          const victims = [];
+          const victimRecords = [];
+
+          if (!isSafeLanding) {
             state.activePlayers.forEach((otherPid) => {
               if (otherPid === pid) return;
               getPlayerTokens(otherPid).forEach((oppToken) => {
                 if (oppToken.pos >= 1 && oppToken.pos <= 51) {
                   if (outerIndexForPos(otherPid, oppToken.pos) === landedOuterIdx) {
                     victims.push(oppToken);
+                    victimRecords.push({ uid: oppToken.uid, player: otherPid, fromPos: oppToken.pos });
                   }
                 }
               });
             });
-
-            if (victims.length > 0) {
-              const [vr, vc] = OUTER_TRACK[landedOuterIdx];
-              spawnBoardBurst(vr + 0.5, vc + 0.5, PLAYER_DEFS[pid].hex);
-              Sfx.capture();
-              state.bonusRolls += 1;
-              showToast('Captured! +1 Bonus Roll', 'bonus', 1000);
-              renderHUDs();
-
-              // Rewind captured opponent token(s) rapidly back along track to base
-              await Promise.all(victims.map((v) => rewindTokenToBase(v, gen)));
-              if (gen !== state.matchGen) return;
-            }
           }
+
+          recordStatMove(state.stats, pid, fromPos, toPos, isSafeLanding, false, victimRecords);
+
+          if (victims.length > 0) {
+            const [vr, vc] = OUTER_TRACK[landedOuterIdx];
+            spawnBoardBurst(vr + 0.5, vc + 0.5, PLAYER_DEFS[pid].hex);
+            Sfx.capture();
+            state.bonusRolls += 1;
+            showToast('Captured! +1 Bonus Roll', 'bonus', 1000);
+            renderHUDs();
+
+            // Rewind captured opponent token(s) rapidly back along track to base
+            await Promise.all(victims.map((v) => rewindTokenToBase(v, gen)));
+            if (gen !== state.matchGen) return;
+          }
+        } else {
+          // Colored home stretch steps (52..56)
+          recordStatMove(state.stats, pid, fromPos, toPos, false, false, []);
         }
 
         renderTokens();
@@ -4605,11 +5065,13 @@
       }
 
       function advanceToNextTurn() {
+        recordStatTurnAdvance(state.stats);
         const unfinished = state.activePlayers.filter((p) => !isPlayerFinished(p));
         if (unfinished.length <= 1) {
           if (unfinished.length === 1 && !state.finishedRankings.includes(unfinished[0])) {
             state.finishedRankings.push(unfinished[0]);
           }
+          if (state.stats) state.stats.endedAt = Date.now();
           state.phase = 'GAME_OVER';
           state.busy = false;
           renderHUDs();
@@ -5420,6 +5882,9 @@
         state.bank = (match.bank || []).map((b) => ({ ...b }));
         state.bankCursor = match.bankCursor || 0;
         state.validTokenUids = new Set(match.validTokenUids || []);
+        if (match.stats) {
+          state.stats = match.stats;
+        }
 
         if (snapshot.status === 'GAME_OVER' || match.phase === 'GAME_OVER' || match.phase === 'PODIUM_DECISION') {
           state.phase = 'GAME_OVER';
@@ -5753,6 +6218,347 @@
         }
       }
 
+      function escapeHtml(raw) {
+        return String(raw || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatDurationMs(ms) {
+        const totalSec = Math.max(1, Math.round((ms || 0) / 1000));
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        if (mins === 0) return `${secs}s`;
+        return `${mins}m ${String(secs).padStart(2, '0')}s`;
+      }
+
+      function setVictoryStatsTab(tab) {
+        state.statsTab = tab === 'dice' ? 'dice' : 'overview';
+        const btnOverview = document.getElementById('stats-tab-overview');
+        const btnDice = document.getElementById('stats-tab-dice');
+        const paneOverview = document.getElementById('stats-pane-overview');
+        const paneDice = document.getElementById('stats-pane-dice');
+        if (btnOverview) btnOverview.classList.toggle('selected', state.statsTab === 'overview');
+        if (btnDice) btnDice.classList.toggle('selected', state.statsTab === 'dice');
+        if (paneOverview) paneOverview.classList.toggle('hidden', state.statsTab !== 'overview');
+        if (paneDice) paneDice.classList.toggle('hidden', state.statsTab !== 'dice');
+      }
+
+      function getOrderedStatsPlayers() {
+        const ranked = [...state.finishedRankings];
+        const remaining = state.activePlayers
+          .filter((pid) => !ranked.includes(pid))
+          .sort((a, b) => {
+            const progA = getPlayerTokens(a).reduce((acc, t) => acc + t.pos, 0);
+            const progB = getPlayerTokens(b).reduce((acc, t) => acc + t.pos, 0);
+            return progB - progA;
+          });
+        return ranked.concat(remaining);
+      }
+
+      function computeMatchAwards(stats, orderedPids) {
+        if (!stats || !stats.players) return [];
+        const awards = [];
+
+        // 1. Apex Predator (Most Captures Inflicted, tie-break by enemyStepsDestroyed)
+        let bestCapturer = null;
+        let bestCaptureScore = 0;
+        orderedPids.forEach((pid) => {
+          const ps = stats.players[pid];
+          if (!ps || ps.capturesMade <= 0) return;
+          const sc = ps.capturesMade * 1000 + ps.enemyStepsDestroyed;
+          if (sc > bestCaptureScore) {
+            bestCaptureScore = sc;
+            bestCapturer = pid;
+          }
+        });
+        if (bestCapturer) {
+          const ps = stats.players[bestCapturer];
+          awards.push({
+            title: 'Apex Predator',
+            pid: bestCapturer,
+            holder: getDisplayPlayerName(bestCapturer),
+            detail: `${ps.capturesMade} Capture${ps.capturesMade > 1 ? 's' : ''} · ${ps.enemyStepsDestroyed} Enemy Steps Wiped`
+          });
+        }
+
+        // 2. Fortune's Favorite (Highest Average Roll / 6-Rate among players with >= 3 rolls)
+        let luckiestPid = null;
+        let bestAvg = -1;
+        orderedPids.forEach((pid) => {
+          const ps = stats.players[pid];
+          if (!ps || ps.totalRolls < 1) return;
+          const avg = ps.rollSum / ps.totalRolls;
+          if (avg > bestAvg) {
+            bestAvg = avg;
+            luckiestPid = pid;
+          }
+        });
+        if (luckiestPid) {
+          const ps = stats.players[luckiestPid];
+          const sixes = (ps.diceCounts && ps.diceCounts[6]) || 0;
+          const sixPct = Math.round((sixes / Math.max(1, ps.totalRolls)) * 100);
+          awards.push({
+            title: "Fortune's Favorite",
+            pid: luckiestPid,
+            holder: getDisplayPlayerName(luckiestPid),
+            detail: `${bestAvg.toFixed(2)} Avg Roll · ${sixes} Six${sixes === 1 ? '' : 'es'} (${sixPct}%)`
+          });
+        }
+
+        // 3. Most Resilient / Battle-Tested (Most Times Captured, or Most Safe Stars if 0 captures, or Most Forfeits)
+        let mostTargeted = null;
+        let bestTargetScore = 0;
+        orderedPids.forEach((pid) => {
+          const ps = stats.players[pid];
+          if (!ps || ps.timesCaptured <= 0) return;
+          const sc = ps.timesCaptured * 1000 + ps.stepsLostToCapture;
+          if (sc > bestTargetScore) {
+            bestTargetScore = sc;
+            mostTargeted = pid;
+          }
+        });
+
+        if (mostTargeted) {
+          const ps = stats.players[mostTargeted];
+          awards.push({
+            title: 'Battle-Tested',
+            pid: mostTargeted,
+            holder: getDisplayPlayerName(mostTargeted),
+            detail: `Captured ${ps.timesCaptured}× · ${ps.stepsLostToCapture} Steps Lost`
+          });
+        } else {
+          // Check most No-Valid-Move Forfeits
+          let mostBlocked = null;
+          let maxForfeits = 0;
+          orderedPids.forEach((pid) => {
+            const ps = stats.players[pid];
+            if (!ps) return;
+            const f = ps.forfeitTurns + ps.threeSixBusts;
+            if (f > maxForfeits) {
+              maxForfeits = f;
+              mostBlocked = pid;
+            }
+          });
+          if (mostBlocked && maxForfeits > 0) {
+            const ps = stats.players[mostBlocked];
+            awards.push({
+              title: 'Locked Out',
+              pid: mostBlocked,
+              holder: getDisplayPlayerName(mostBlocked),
+              detail: `${ps.forfeitTurns} No-Move Turn${ps.forfeitTurns === 1 ? '' : 's'} · ${ps.threeSixBusts} Bust${ps.threeSixBusts === 1 ? '' : 's'}`
+            });
+          }
+        }
+
+        return awards;
+      }
+
+      function renderVictoryStatsDashboard() {
+        const stats = state.stats || createInitialMatchStats(state.activePlayers);
+        const kpiStrip = document.getElementById('stats-kpi-strip');
+        const awardsGrid = document.getElementById('stats-awards-grid');
+        const paneOverview = document.getElementById('stats-pane-overview');
+        const paneDice = document.getElementById('stats-pane-dice');
+
+        if (!kpiStrip || !paneOverview || !paneDice) return;
+
+        const durationMs = Math.max(1000, (stats.endedAt || Date.now()) - (stats.startedAt || Date.now()));
+        const orderedPids = getOrderedStatsPlayers();
+
+        // 1. Top Match KPI Strip
+        kpiStrip.innerHTML = `
+          <div class="stats-kpi-card">
+            <span class="stats-kpi-val">${formatDurationMs(durationMs)}</span>
+            <span class="stats-kpi-lbl">Match Time</span>
+          </div>
+          <div class="stats-kpi-card">
+            <span class="stats-kpi-val">${stats.totalTurns || 0}</span>
+            <span class="stats-kpi-lbl">Total Turns</span>
+          </div>
+          <div class="stats-kpi-card">
+            <span class="stats-kpi-val">${stats.totalRolls || 0}</span>
+            <span class="stats-kpi-lbl">Dice Rolled</span>
+          </div>
+          <div class="stats-kpi-card">
+            <span class="stats-kpi-val">${stats.totalCaptures || 0}</span>
+            <span class="stats-kpi-lbl">Total Captures</span>
+          </div>
+        `;
+
+        // 2. Match Highlights / Awards
+        if (awardsGrid) {
+          const awards = computeMatchAwards(stats, orderedPids);
+          if (awards.length === 0) {
+            awardsGrid.classList.add('hidden');
+            awardsGrid.innerHTML = '';
+          } else {
+            awardsGrid.classList.remove('hidden');
+            awardsGrid.innerHTML = awards
+              .map((a) => {
+                const hex = PLAYER_DEFS[a.pid] ? PLAYER_DEFS[a.pid].hex : '#60a5fa';
+                return `
+                  <div class="stats-award-pill" style="--award-color:${hex}">
+                    <span class="stats-award-title">${escapeHtml(a.title)}</span>
+                    <span class="stats-award-holder">${escapeHtml(a.holder)}</span>
+                    <span class="stats-award-detail">${escapeHtml(a.detail)}</span>
+                  </div>
+                `;
+              })
+              .join('');
+          }
+        }
+
+        // 3. Pane 1 (Combat, Movement & Turn Breakdown) & Pane 2 (1-6 Dice Distribution)
+        const overviewCards = [];
+        const diceCards = [];
+
+        orderedPids.forEach((pid) => {
+          const pDef = PLAYER_DEFS[pid];
+          const ps = (stats.players && stats.players[pid]) || {
+            turnsTaken: 0,
+            maxRollsInTurn: 0,
+            totalRolls: 0,
+            rollSum: 0,
+            diceCounts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+            movesMade: 0,
+            squaresMoved: 0,
+            baseExits: 0,
+            safeZoneLandings: 0,
+            capturesMade: 0,
+            enemyStepsDestroyed: 0,
+            timesCaptured: 0,
+            stepsLostToCapture: 0,
+            bonusRollsEarned: 0,
+            forfeitTurns: 0,
+            forfeitedRolls: 0,
+            threeSixBusts: 0
+          };
+
+          const dispName = escapeHtml(getDisplayPlayerName(pid));
+          const rankIdx = state.finishedRankings.indexOf(pid);
+          const rankLabels = ['#1 Winner', '#2 Place', '#3 Place', '#4 Place'];
+          const rankLabel = rankIdx !== -1 ? rankLabels[rankIdx] : 'In Play';
+          const rankClass = rankIdx === 0 ? 'stat-rank-badge rank-1' : 'stat-rank-badge';
+
+          const roleLabel = isAIPlayer(pid)
+            ? `${getPlayerDifficulty(pid).toUpperCase()} AI`
+            : (online.active ? (isMyHumanSeat(pid) ? 'YOU' : 'ONLINE') : 'HUMAN');
+
+          const currentTokens = getPlayerTokens(pid);
+          const homeCount = currentTokens.filter((t) => t.pos === 57).length;
+          const totalPosSum = currentTokens.reduce((acc, t) => acc + t.pos, 0);
+          const progressPct = Math.round((totalPosSum / (4 * 57)) * 100);
+
+          overviewCards.push(`
+            <div class="player-stat-card" style="--p-color:${pDef.hex}">
+              <div class="player-stat-header">
+                <div class="player-stat-id">
+                  <span class="seat-dot" style="background:${pDef.hex};box-shadow:0 0 8px ${pDef.hex}"></span>
+                  <span class="player-stat-name">${dispName}</span>
+                  <span class="${rankClass}">${rankLabel}</span>
+                  <span class="stat-mini-pill">${roleLabel}</span>
+                </div>
+                <div class="player-stat-summary-pills">
+                  <span class="stat-mini-pill">${homeCount}/4 Home · ${progressPct}%</span>
+                </div>
+              </div>
+              <div class="player-metrics-grid">
+                <div class="metric-cell">
+                  <span class="metric-lbl">Moves &amp; Distance</span>
+                  <span class="metric-val">${ps.movesMade} Moves</span>
+                  <span class="metric-sub">${ps.squaresMoved} steps · ${ps.turnsTaken} turns</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-lbl">Captures Made</span>
+                  <span class="metric-val">${ps.capturesMade} Captured</span>
+                  <span class="metric-sub">${ps.enemyStepsDestroyed} enemy steps wiped</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-lbl">Times Captured</span>
+                  <span class="metric-val">${ps.timesCaptured} Knocked Out</span>
+                  <span class="metric-sub">${ps.stepsLostToCapture} steps lost</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-lbl">No Valid Move Turns</span>
+                  <span class="metric-val">${ps.forfeitTurns} Forfeits</span>
+                  <span class="metric-sub">${ps.forfeitedRolls} rolls unplayable</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-lbl">3× Six Busts &amp; Bonus</span>
+                  <span class="metric-val">${ps.threeSixBusts} Busts · +${ps.bonusRollsEarned}</span>
+                  <span class="metric-sub">Max turn streak: ${ps.maxRollsInTurn} rolls</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-lbl">Spawns &amp; Safe Stars</span>
+                  <span class="metric-val">${ps.baseExits} Exits · ${ps.safeZoneLandings} Stars</span>
+                  <span class="metric-sub">${homeCount} tokens in center goal</span>
+                </div>
+              </div>
+            </div>
+          `);
+
+          // Dice analytics card for this player
+          const totalRolls = ps.totalRolls || 0;
+          const avgRoll = totalRolls > 0 ? ps.rollSum / totalRolls : 0;
+          const luckDelta = totalRolls > 0 ? avgRoll - 3.5 : 0;
+          const luckClass = luckDelta >= 0.15 ? 'luck-hot' : (luckDelta <= -0.15 ? 'luck-cold' : '');
+          const luckSign = luckDelta > 0 ? '+' : '';
+          const luckText = totalRolls > 0
+            ? `Avg ${avgRoll.toFixed(2)} (${luckSign}${luckDelta.toFixed(2)})`
+            : 'Avg —';
+
+          const counts = ps.diceCounts || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+          const maxFaceCount = Math.max(1, counts[1] || 0, counts[2] || 0, counts[3] || 0, counts[4] || 0, counts[5] || 0, counts[6] || 0);
+          const sixCount = counts[6] || 0;
+          const sixPct = totalRolls > 0 ? Math.round((sixCount / totalRolls) * 100) : 0;
+
+          const barsHtml = [1, 2, 3, 4, 5, 6]
+            .map((face) => {
+              const c = counts[face] || 0;
+              const pct = totalRolls > 0 ? Math.round((c / totalRolls) * 100) : 0;
+              const barH = c > 0 ? Math.max(14, Math.round((c / maxFaceCount) * 100)) : 0;
+              return `
+                <div class="dice-bar-col${face === 6 ? ' face-6' : ''}" data-die-face="${face}">
+                  <span class="dice-bar-count">${c}</span>
+                  <span class="dice-bar-pct">${pct}%</span>
+                  <div class="dice-bar-track">
+                    <div class="dice-bar-fill" style="height:${barH}%"></div>
+                  </div>
+                  <span class="dice-face-chip">[${face}]</span>
+                </div>
+              `;
+            })
+            .join('');
+
+          diceCards.push(`
+            <div class="player-stat-card" style="--p-color:${pDef.hex}">
+              <div class="player-stat-header">
+                <div class="player-stat-id">
+                  <span class="seat-dot" style="background:${pDef.hex};box-shadow:0 0 8px ${pDef.hex}"></span>
+                  <span class="player-stat-name">${dispName}</span>
+                  <span class="${rankClass}">${rankLabel}</span>
+                </div>
+                <div class="player-stat-summary-pills">
+                  <span class="stat-mini-pill">${totalRolls} Rolls</span>
+                  <span class="stat-mini-pill ${luckClass}">${luckText}</span>
+                  <span class="stat-mini-pill">6s: ${sixCount} (${sixPct}%)</span>
+                </div>
+              </div>
+              <div class="dice-dist-grid">
+                ${barsHtml}
+              </div>
+            </div>
+          `);
+        });
+
+        paneOverview.innerHTML = overviewCards.join('');
+        paneDice.innerHTML = diceCards.join('');
+        setVictoryStatsTab(state.statsTab || 'overview');
+      }
+
       function presentVictoryModal(winnerPid) {
         const titleEl = document.getElementById('victory-title');
         const subEl = document.getElementById('victory-subtitle');
@@ -5774,7 +6580,7 @@
             continueBtn.classList.add('hidden');
             if (playAgainBtn) playAgainBtn.textContent = 'Session Lobby';
           } else {
-            subEl.textContent = `${winnerName}${winnerRole} brought all 4 tokens home. Start a new match or continue for 2nd & 3rd place.`;
+            subEl.textContent = `${winnerName}${winnerRole} brought all 4 tokens home. Review stats below, start a new match, or continue for 2nd & 3rd place.`;
             continueBtn.classList.remove('hidden');
             if (playAgainBtn) playAgainBtn.textContent = online.active ? 'Return All to Lobby' : 'New Match';
           }
@@ -5800,10 +6606,20 @@
         state.phase = 'GAME_OVER';
         state.busy = false;
         renderHUDs();
+        renderVictoryStatsDashboard();
 
         if (!victoryModal.open) {
           victoryModal.showModal();
         }
+      }
+
+      const statsTabOverviewBtn = document.getElementById('stats-tab-overview');
+      if (statsTabOverviewBtn) {
+        statsTabOverviewBtn.addEventListener('click', () => setVictoryStatsTab('overview'));
+      }
+      const statsTabDiceBtn = document.getElementById('stats-tab-dice');
+      if (statsTabDiceBtn) {
+        statsTabDiceBtn.addEventListener('click', () => setVictoryStatsTab('dice'));
       }
 
       // Prevent Esc dismissing mandatory initial setup modal before first match starts

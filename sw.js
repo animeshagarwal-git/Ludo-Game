@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ludo-pro-v3.0-online';
+const CACHE_NAME = 'ludo-pro-v3.1-stats';
 
 const ASSETS = [
   './',

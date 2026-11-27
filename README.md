@@ -1,9 +1,14 @@
-# Classic Ludo — Pro Tabletop Edition (v3.0)
+# Classic Ludo — Pro Tabletop Edition (v3.1)
 
-A complete classic Ludo Progressive Web App (PWA) supporting **Real-Time Online Multiplayer** across devices via shareable Session Links AND **100% Offline Local / AI Play**, scaling seamlessly across iPhones, Android phones (such as Samsung Galaxy S26), iPads & tablets (portrait and landscape), and laptops/desktops.
+A complete classic Ludo Progressive Web App (PWA) supporting **Real-Time Online Multiplayer** across devices via shareable Session Links, **Post-Match Analytics & Dice Statistics**, AND **100% Offline Local / AI Play**, scaling seamlessly across iPhones, Android phones (such as Samsung Galaxy S26), iPads & tablets (portrait and landscape), and laptops/desktops.
 
 ## Features
 
+- **Post-Match Analytics & Dice Distribution Dashboard (v3.1):**
+  - Displays a rich telemetry breakdown inside the Victory Modal after a match finishes (or at the 1st-place podium pause in 3P/4P games) across both Offline and Online Multiplayer games.
+  - **Match KPI Strip & Superlative Awards:** Tracks Match Duration, Total Turns, Total Dice Rolled, Total Captures, and automatically awards match titles (**Apex Predator**, **Fortune's Favorite**, **Battle-Tested**, and **Locked Out**).
+  - **Combat, Movement & Turn Breakdown:** Per-player stats for **Moves Made & Steps Traveled**, **Turns Taken**, **Captures Inflicted & Enemy Steps Wiped**, **Times Captured & Progress Lost**, **No-Valid-Move Forfeit Turns** (plus unplayable rolls forfeited), **3× Six Busts**, **Bonus Rolls Earned**, **Max Turn Roll Streak**, **Base Deployments**, and **Safe-Star Landings**.
+  - **Visual 1–6 Dice Roll Distribution:** Dedicated histogram showing how many times faces `[1]` through `[6]` came up for each player (exact count + percentage), **Average Die Roll** with a Hot/Cold Luck Delta vs expected $3.50$, and **6-Roll Rate %**.
 - **Real-Time Online Multiplayer Sessions (v3.0):**
   - Host a 2-, 3-, or 4-player online session to generate a **6-character Session ID** and **shareable invite link** (`?room=XXXXXX`).
   - Friends join across iPad, iPhone, Android, or laptop in one tap via the invite link (or by entering the 6-character code).
@@ -29,6 +34,7 @@ A complete classic Ludo Progressive Web App (PWA) supporting **Real-Time Online 
 
 ## Version History
 
+- **v3.1 (Post-Match Analytics & 1–6 Dice Distribution Dashboard):** Added comprehensive match telemetry in both local/AI play and authoritative Cloudflare Durable Object online sessions, presenting match KPIs, automatic superlative awards, per-player combat/movement/forfeit/bust breakdowns, and a 1–6 die face frequency histogram on game completion.
 - **v3.0 (Real-Time Online Multiplayer + Hybrid AI):** Added Cloudflare Workers + SQLite Durable Objects (`LudoRoom` with WebSocket Hibernation & Alarms) powering 6-character Session IDs, instant `?room=XXXXXX` invite links, 2/3/4-player online rooms with optional `Easy`/`Medium`/`Hard` server AI seats, per-device Bottom-Right thumb-zone board perspective, and offline-first PWA preservation.
 - **v2.3 (Solo-Human Ergonomic Thumb-Zone Seating — Last Stable Release on `stable`):** Added automatic match-start perspective orientation for solo-Human vs AI games so whichever color the Human selects sits in the **Bottom-Right** corner (bottom-right in Portrait, right-bottom in Landscape, with right-aligned Dice Roll button inside full-width portrait cards), keeping board colors locked across mid-game device rotations.
 - **v2.2 (Universal Responsive & Android PWA):** Added adaptive responsive layouts for iPhones & Android phones (portrait & landscape), laptops, and portrait/landscape tablets using CSS Grid, container queries (`cqw`/`cqh`), dynamic viewport units (`dvh`/`dvw`), and `env(safe-area-inset-*)`; unlocked portrait + landscape orientation and split `any`/`maskable` manifest icons for Android Chrome & Samsung Internet.
